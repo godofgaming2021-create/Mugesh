@@ -109,11 +109,11 @@
 /* The giant masive word — like "Antigravity" on the original site */
 .hero-title {
     font-family: 'Google Sans Flex', 'Google Sans', 'Roboto', sans-serif;
-    font-size: clamp(14vw, 18vw, 22vw);
+    font-size: clamp(6vw, 8vw, 10vw);
     font-weight: 500;
     letter-spacing: -0.04em;
     line-height: .88;
-    color: var(--black);
+    color: #FBBC04;
     white-space: nowrap;
     position: relative;
     z-index: 2;
@@ -699,7 +699,7 @@
     }
 
     .hero-title {
-        font-size: clamp(12vw, 16vw, 20vw);
+        font-size: clamp(5vw, 7vw, 9vw);
     }
 }
 
@@ -724,7 +724,7 @@
     }
 
     .hero-title {
-        font-size: clamp(18vw, 22vw, 28vw);
+        font-size: clamp(10vw, 12vw, 14vw);
         white-space: normal;
         word-break: break-word;
     }
