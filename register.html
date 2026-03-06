@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register – Elexsiya 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,25..150,400..500&family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body {
+            background: var(--off-white);
+        }
+
+        .page-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .reg-layout {
+            width: 100%;
+            max-width: 940px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: var(--white);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .08);
+        }
+
+        /* Left: dark star-field panel (like AG blog card) */
+        .reg-left {
+            background: var(--dark-card);
+            padding: clamp(32px, 6%, 56px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reg-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, .6) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+            background-size: 40px 40px, 80px 80px;
+            background-position: 0 0, 20px 20px;
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .reg-left-top {
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-brand {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .7);
+            margin-bottom: 32px;
+            display: block;
+        }
+
+        .reg-big-title {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 500;
+            color: var(--white);
+            line-height: .95;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+        }
+
+        .reg-desc {
+            color: rgba(255, 255, 255, .55);
+            font-size: .9rem;
+            line-height: 1.65;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-info-chips {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .6);
+        }
+
+        .reg-chip-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Right: form panel */
+        .reg-right {
+            padding: clamp(32px, 5%, 48px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--black);
+            letter-spacing: -0.03em;
+            margin-bottom: 4px;
+        }
+
+        .form-subheading {
+            color: var(--gray-600);
+            font-size: .88rem;
+            margin-bottom: 28px;
+        }
+
+        /* Step toggle */
+        .step-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--gray-100);
+            border-radius: var(--radius-pill);
+            padding: 3px;
+            margin-bottom: 24px;
+        }
+
+        .step-toggle .step-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .step-toggle .step-btn.active {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        /* Food toggle */
+        .radio-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .radio-group label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-size: .88rem;
+            transition: var(--transition);
+        }
+
+        .radio-group input[type="radio"] {
+            display: none;
+        }
+
+        .radio-group input:checked+label {
+            border-color: var(--black);
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Checkbox toggle */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 4px;
+        }
+
+        .toggle-row .toggle-label {
+            font-size: .9rem;
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        .toggle-row .toggle-sub {
+            font-size: .78rem;
+            color: var(--gray-600);
+        }
+
+        .toggle-switch {
+            width: 42px;
+            height: 24px;
+            background: var(--gray-200);
+            border-radius: var(--radius-pill);
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .toggle-knob {
+            width: 18px;
+            height: 18px;
+            background: var(--white);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: var(--transition);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+        }
+
+        .toggle-switch input:checked~.toggle-knob {
+            transform: translateX(18px);
+        }
+
+        .toggle-switch:has(input:checked) {
+            background: var(--black);
+        }
+
+        .form-sep {
+            border: none;
+            border-top: 1px solid var(--gray-200);
+            margin: 20px 0;
+        }
+
+        .err-banner {
+            background: #fce8e6;
+            border: 1px solid rgba(234, 67, 53, .2);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            color: #c5221f;
+            font-size: .85rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .reg-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .reg-left {
+                padding: 32px;
+                min-height: 200px;
+            }
+
+            .reg-big-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrap">
+        <div class="reg-layout">
+
+            <!-- Left: dark panel -->
+            <div class="reg-left">
+                <div class="reg-left-top">
+                    <span class="reg-brand">Elexsiya 26</span>
+                    <div class="reg-big-title">Register<br>Now.</div>
+                    <p class="reg-desc">Join 1000+ students from 50+ colleges at the biggest technical symposium in
+                        South Tamil Nadu.</p>
+                </div>
+                <div class="reg-info-chips">
+                    <div class="reg-chip">
+                        <div class="reg-chip-dot" style="background:#4285F4;"></div>March 15–16, 2026
+                    </div>
+                    <div class="reg-chip">
+                        <div class="reg-chip-dot" style="background:#34A853;"></div>Anna University Regional Campus,
+                        Madurai
+                    </div>
+                    <div class="reg-chip">
+                        <div class="reg-chip-dot" style="background:#FBBC04;"></div>₹1,00,000+ Prize Pool
+                    </div>
+                    <div class="reg-chip">
+                        <div class="reg-chip-dot" style="background:#EA4335;"></div>20+ Events
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: form -->
+            <div class="reg-right">
+                <div class="form-heading">Create account</div>
+                <div class="form-subheading">Fill in your details to register</div>
+
+                <div class="step-toggle">
+                    <button class="step-btn active" id="step1Btn" onclick="showStep(1)">Personal Info</button>
+                    <button class="step-btn" id="step2Btn" onclick="showStep(2)">Event &amp; Stay</button>
+                </div>
+
+                <div id="errBanner" class="err-banner"></div>
+
+                <form id="regForm" novalidate>
+                    <!-- Step 1 -->
+                    <div class="step-panel active" id="step1Panel">
+                        <div class="form-group">
+                            <label for="regName">Full Name *</label>
+                            <input type="text" id="regName" name="fullName" placeholder="Your full name" required />
+                            <div class="error-msg">Name is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email *</label>
+                            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required />
+                            <div class="error-msg">Valid email is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPhone">Phone Number *</label>
+                            <input type="tel" id="regPhone" name="phone" placeholder="10-digit mobile number"
+                                required />
+                            <div class="error-msg">Valid 10-digit phone is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regCollege">College / Institution *</label>
+                            <input type="text" id="regCollege" name="college" placeholder="College name" required />
+                            <div class="error-msg">College is required.</div>
+                        </div>
+                        <button type="button" class="btn btn-primary" style="width:100%;padding:14px;"
+                            onclick="nextStep()">Continue →</button>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-panel" id="step2Panel">
+                        <div class="form-group">
+                            <label>Food Preference</label>
+                            <div class="radio-group">
+                                <input type="radio" id="veg" name="food" value="Veg" />
+                                <label for="veg">🥗 Vegetarian</label>
+                                <input type="radio" id="nonveg" name="food" value="Non-Veg" />
+                                <label for="nonveg">🍗 Non-Vegetarian</label>
+                            </div>
+                        </div>
+                        <div class="toggle-row">
+                            <div>
+                                <div class="toggle-label">Hostel Accommodation</div>
+                                <div class="toggle-sub">₹200/night · Limited availability</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="hostelToggle" name="hostel" value="Yes" />
+                                <div class="toggle-knob"></div>
+                            </label>
+                        </div>
+                        <hr class="form-sep" />
+                        <div class="form-group"
+                            style="background:var(--off-white);border-radius:var(--radius-lg);padding:14px 16px;border:1px solid var(--gray-200);">
+                            <div style="font-size:.82rem;color:var(--gray-600);margin-bottom:4px;">Registration Fee
+                            </div>
+                            <div style="font-family:'Google Sans Flex',sans-serif;font-size:1.5rem;font-weight:600;color:var(--black);"
+                                id="feeDisplay">₹...</div>
+                        </div>
+                        <div style="display:flex;gap:8px;margin-top:8px;">
+                            <button type="button" class="btn btn-outline-dark" style="flex:1;" onclick="showStep(1)">←
+                                Back</button>
+                            <button type="submit" class="btn btn-primary" style="flex:2;padding:14px;">Submit &amp;
+                                Pay</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        function showStep(n) {
+            ['step1Panel', 'step2Panel'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('active', i + 1 === n);
+            });
+            ['step1Btn', 'step2Btn'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('active', i + 1 === n);
+            });
+            if (n === 2) updateFee();
+        }
+
+        function nextStep() {
+            const name = document.getElementById('regName');
+            const email = document.getElementById('regEmail');
+            const phone = document.getElementById('regPhone');
+            const college = document.getElementById('regCollege');
+            let valid = true;
+
+            [name, email, phone, college].forEach(el => {
+                const g = el.closest('.form-group');
+                let ok = el.value.trim().length > 0;
+                if (el.type === 'email') ok = /\S+@\S+\.\S+/.test(el.value);
+                if (el.type === 'tel') ok = /^\d{10}$/.test(el.value.trim());
+                g.classList.toggle('has-error', !ok);
+                if (!ok) valid = false;
+            });
+
+            if (valid) showStep(2);
+        }
+
+        function updateFee() {
+            const hostel = document.getElementById('hostelToggle').checked;
+            const fee = (REG_FEE || 299) + (hostel ? 200 : 0);
+            document.getElementById('feeDisplay').textContent = '₹' + fee;
+        }
+
+        document.getElementById('hostelToggle').addEventListener('change', updateFee);
+
+        document.getElementById('regForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const regId = generateRegId();
+            const hostel = document.getElementById('hostelToggle').checked;
+            const fee = (REG_FEE || 299) + (hostel ? 200 : 0);
+
+            const reg = {
+                regId,
+                name: document.getElementById('regName').value.trim(),
+                email: document.getElementById('regEmail').value.trim().toLowerCase(),
+                phone: document.getElementById('regPhone').value.trim(),
+                college: document.getElementById('regCollege').value.trim(),
+                food: document.querySelector('input[name="food"]:checked')?.value || 'Veg',
+                hostel: hostel ? 'Yes' : 'No',
+                amount: fee,
+                paymentStatus: 'Pending',
+                registeredAt: Date.now()
+            };
+
+            saveRegistration(reg);
+            sessionStorage.setItem('currentRegId', regId);
+            window.location.href = 'payment.html';
+        });
+
+        updateFee();
+    </script>
+</body>
+
+</html>

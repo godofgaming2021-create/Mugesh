@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confirmed – Elexsiya 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,25..150,400..500&family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body {
+            background: var(--off-white);
+        }
+
+        .page-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .success-layout {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .07);
+            animation: fadeInUp .5s ease-out;
+        }
+
+        /* Left: dark star-field (AG style) */
+        .success-left {
+            background: var(--dark-card);
+            padding: clamp(32px, 6%, 48px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, .5) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+            background-size: 40px 40px, 80px 80px;
+            background-position: 0 0, 20px 20px;
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .success-status-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+            animation: floatUp 4s ease-in-out infinite;
+        }
+
+        .success-big-text {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-sub {
+            color: rgba(255, 255, 255, .55);
+            font-size: .88rem;
+            line-height: 1.65;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-id-display {
+            margin-top: auto;
+            padding-top: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-id-label {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: rgba(255, 255, 255, .4);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .reg-id-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        /* Right: details panel */
+        .success-right {
+            padding: clamp(32px, 6%, 48px);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            justify-content: center;
+        }
+
+        .success-right-title {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--black);
+            letter-spacing: -0.03em;
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-item span:first-child {
+            color: var(--gray-600);
+            font-size: .85rem;
+        }
+
+        .detail-item span:last-child {
+            font-weight: 500;
+            color: var(--black);
+            font-size: .88rem;
+        }
+
+        .email-notice {
+            background: #e6f4ea;
+            border: 1px solid rgba(52, 168, 83, .2);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            font-size: .82rem;
+            color: #137333;
+            line-height: 1.6;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 640px) {
+            .success-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .success-left {
+                min-height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">E</div>
+                <span class="logo-text">Elexsiya</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="success-layout" id="successLayout">
+            <div style="padding:48px;text-align:center;grid-column:1/-1;color:var(--gray-400);">Loading...</div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        (function () {
+            const layout = document.getElementById('successLayout');
+            const regId = sessionStorage.getItem('currentRegId');
+
+            if (!regId) {
+                layout.innerHTML = `<div style="padding:48px;text-align:center;grid-column:1/-1">
+          <h3 style="font-family:'Google Sans Flex',sans-serif;font-size:1.5rem;font-weight:600;margin-bottom:8px;">No Payment Data</h3>
+          <p style="color:var(--gray-600);margin-bottom:20px;">Please complete registration first.</p>
+          <a href="register.html" class="btn btn-primary">Register</a>
+        </div>`;
+                return;
+            }
+
+            const reg = getRegistrations().find(r => r.regId === regId);
+            if (!reg) {
+                layout.innerHTML = `<div style="padding:48px;text-align:center;grid-column:1/-1">
+          <h3 style="font-family:'Google Sans Flex',sans-serif;font-size:1.5rem;font-weight:600;margin-bottom:8px;">Not Found</h3>
+          <a href="register.html" class="btn btn-primary">Register Again</a>
+        </div>`;
+                return;
+            }
+
+            const isPaid = reg.paymentStatus === 'Paid';
+
+            layout.innerHTML = `
+        <div class="success-left">
+          <div>
+            <div class="success-status-icon">${isPaid ? '✓' : '⏳'}</div>
+            <div class="success-big-text" style="color:${isPaid ? '#81c995' : '#fdd663'};">
+              ${isPaid ? 'You\'re<br>confirmed.' : 'Payment<br>pending.'}
+            </div>
+            <p class="success-sub">${isPaid ? 'Your spot at Elexsiya 26 is secured. See you on March 15–16, 2026!' : 'Complete payment below to confirm your registration.'}</p>
+          </div>
+          <div class="reg-id-display">
+            <div class="reg-id-label">Registration ID</div>
+            <div class="reg-id-value">${reg.regId}</div>
+          </div>
+        </div>
+        <div class="success-right">
+          <div class="success-right-title">Registration Details</div>
+          <div class="detail-list">
+            <div class="detail-item"><span>Name</span><span>${reg.name}</span></div>
+            <div class="detail-item"><span>Email</span><span style="font-size:.82rem;">${reg.email}</span></div>
+            <div class="detail-item"><span>College</span><span>${reg.college}</span></div>
+            <div class="detail-item"><span>Amount</span><span>₹${reg.amount}</span></div>
+            <div class="detail-item"><span>Status</span><span style="color:${isPaid ? '#137333' : '#9e6a00'};">${reg.paymentStatus}</span></div>
+          </div>
+          ${isPaid ? `<div class="email-notice">📧 Confirmation sent to <strong>${reg.email}</strong>. Save your ID: <strong>${reg.regId}</strong></div>` : ''}
+          <div class="success-actions">
+            <a href="index.html" class="btn btn-outline-dark">← Home</a>
+            ${!isPaid ? `<a href="payment.html" class="btn btn-primary">Complete Payment</a>` : ''}
+          </div>
+        </div>`;
+
+            if (isPaid) sessionStorage.removeItem('currentRegId');
+        })();
+    </script>
+</body>
+
+</html>

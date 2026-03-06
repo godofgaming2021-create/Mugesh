@@ -1,0 +1,758 @@
+/* ============================================================
+   ELEXSIYA 26 — GOOGLE ANTIGRAVITY DESIGN SYSTEM
+   Exact replica of antigravity.google design language
+   Pure white · Massive black type · Star-field cards · Minimal
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,25..150,400..500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  /* Core: exact antigravity.google palette */
+  --white: #ffffff;
+  --black: #1f1f1f;
+  --off-white: #f8f9fa;
+  --gray-100: #f1f3f4;
+  --gray-200: #e8eaed;
+  --gray-400: #bdc1c6;
+  --gray-600: #80868b;
+  --gray-900: #202124;
+  --dark-card: #0d0d0d;
+
+  /* Google brand accent (used sparingly, just like the real site) */
+  --g-blue: #4285F4;
+  --g-red: #EA4335;
+  --g-yellow: #FBBC04;
+  --g-green: #34A853;
+
+  /* Typography — Google Sans Flex (exact match) */
+  --font-display: 'Google Sans Flex', 'Google Sans', 'Roboto', sans-serif;
+  --font-body: 'Google Sans', 'Roboto', -apple-system, sans-serif;
+
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+  --space-2xl: 120px;
+
+  /* Layout */
+  --max-w: 1280px;
+  --nav-h: 0px;
+  /* No traditional navbar */
+  --radius: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-card: 24px;
+  /* large rounded like AG blog cards */
+  --radius-pill: 100px;
+
+  /* Transitions */
+  --transition: .2s cubic-bezier(.4, 0, .2, 1);
+  --transition-spring: .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  color: var(--black);
+  line-height: 1.1;
+}
+
+a {
+  color: var(--black);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  opacity: .7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 90%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.container-wide {
+  width: 92%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ---------- AG Navbar — hidden, replaced by four-corner layout ---------- */
+/* The original AG site has NO traditional navbar on the landing page.
+   We keep a minimal sticky bar for subpages only. */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 1px 0 var(--gray-200);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-w);
+}
+
+/* AG-style logo: text-only "Google" style */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .9rem;
+  font-family: var(--font-display);
+  background: var(--black);
+  color: var(--white);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--black);
+  letter-spacing: -0.01em;
+}
+
+.logo-text span.g-b {
+  color: var(--g-blue);
+}
+
+.logo-text span.g-r {
+  color: var(--g-red);
+}
+
+.logo-text span.g-y {
+  color: var(--g-yellow);
+}
+
+.logo-text span.g-g {
+  color: var(--g-green);
+}
+
+/* Subpage navbar links — minimal like AG */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--black);
+  font-size: .88rem;
+  font-weight: 400;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+  display: block;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  background: var(--gray-100);
+}
+
+.nav-links a::after {
+  display: none;
+}
+
+/* AG-style pill button */
+.nav-cta {
+  padding: 9px 22px !important;
+  background: var(--black) !important;
+  color: var(--white) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 500 !important;
+  font-size: .88rem !important;
+  transition: var(--transition) !important;
+}
+
+.nav-cta:hover {
+  background: var(--gray-900) !important;
+  color: var(--white) !important;
+  opacity: 1 !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 8px;
+  border-radius: var(--radius);
+}
+
+.hamburger span {
+  width: 20px;
+  height: 1.5px;
+  background: var(--black);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ---------- Sections — minimal like AG ---------- */
+.section {
+  padding: var(--space-xl) 0;
+  position: relative;
+}
+
+.section-light {
+  background: var(--white);
+}
+
+.section-warm {
+  background: var(--off-white);
+}
+
+.section-dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--white);
+}
+
+.section-dark p {
+  color: rgba(255, 255, 255, .7);
+}
+
+/* AG-style section title — large, bold, black, left-aligned */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+/* No decorative underline — AG is clean */
+.section-title::after {
+  display: none;
+}
+
+.section-subtitle {
+  color: var(--gray-600);
+  font-size: .95rem;
+  font-weight: 400;
+  margin: var(--space-xs) 0 var(--space-xl);
+  max-width: 600px;
+}
+
+.section-dark .section-subtitle {
+  color: rgba(255, 255, 255, .6);
+}
+
+/* ---------- AG Pill Button (exact match) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  letter-spacing: 0;
+}
+
+/* Primary: black pill (AG main CTA style) */
+.btn-primary,
+.btn-red {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-primary:hover,
+.btn-red:hover {
+  background: var(--gray-900);
+  color: var(--white);
+  opacity: 1;
+}
+
+/* Outlined pill (AG "View blog" style) */
+.btn-outline-dark {
+  background: transparent;
+  border: 1px solid var(--gray-400);
+  color: var(--black);
+}
+
+.btn-outline-dark:hover {
+  background: var(--gray-100);
+  opacity: 1;
+}
+
+/* White outlined */
+.btn-outline-white {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .4);
+  color: var(--white);
+}
+
+.btn-outline-white:hover {
+  background: rgba(255, 255, 255, .1);
+  opacity: 1;
+}
+
+.btn-lg {
+  padding: 13px 32px;
+  font-size: .95rem;
+}
+
+.btn-sm {
+  padding: 7px 16px;
+  font-size: .82rem;
+}
+
+/* ---------- AG Form Elements ---------- */
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--black);
+  font-size: .88rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--white);
+  border: 1px solid var(--gray-400);
+  border-radius: var(--radius-lg);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--black);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .08);
+}
+
+.form-group input::placeholder {
+  color: var(--gray-400);
+}
+
+.form-group .error-msg {
+  color: var(--g-red);
+  font-size: .8rem;
+  margin-top: 6px;
+  display: none;
+}
+
+.form-group.has-error input {
+  border-color: var(--g-red);
+  box-shadow: 0 0 0 2px rgba(234, 67, 53, .1);
+}
+
+.form-group.has-error .error-msg {
+  display: block;
+}
+
+/* ---------- Stats Row ---------- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-sm);
+}
+
+.stat-card {
+  text-align: center;
+  padding: var(--space-md) var(--space-sm);
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.04em;
+}
+
+.stat-card .stat-label {
+  color: var(--gray-600);
+  font-size: .82rem;
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+/* ---------- Data Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table thead {
+  background: var(--gray-100);
+}
+
+.data-table th {
+  font-weight: 600;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-200);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.data-table tbody tr:hover {
+  background: var(--off-white);
+}
+
+.data-table td {
+  color: var(--gray-600);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  font-size: .76rem;
+  font-weight: 600;
+}
+
+.badge-paid {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.badge-pending {
+  background: #fef7e0;
+  color: #9e6a00;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* AG-style float (gentle, minimal) */
+@keyframes floatUp {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Particle drift upward */
+@keyframes particleDrift {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-100vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+/* Scroll reveal */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 {
+  transition-delay: .06s;
+}
+
+.delay-2 {
+  transition-delay: .12s;
+}
+
+.delay-3 {
+  transition-delay: .18s;
+}
+
+.delay-4 {
+  transition-delay: .24s;
+}
+
+/* ---------- AG Footer — four corners at bottom ---------- */
+.footer {
+  background: var(--white);
+  color: var(--gray-600);
+  padding: var(--space-md) 0;
+  border-top: none;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+}
+
+.footer-brand-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--gray-600);
+  font-size: .82rem;
+  font-weight: 400;
+}
+
+.footer-links a:hover {
+  color: var(--black);
+  opacity: 1;
+}
+
+/* AG Full footer on index page (four-corner) */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-brand .footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+.footer-brand p {
+  color: var(--gray-600);
+  font-size: .82rem;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.footer-col h5 {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-600);
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-col a {
+  color: var(--gray-600);
+  font-size: .85rem;
+}
+
+.footer-col a:hover {
+  color: var(--black);
+  opacity: 1;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--gray-200);
+  padding-top: var(--space-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  color: var(--gray-600);
+  font-size: .78rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--white);
+    padding: var(--space-sm);
+    gap: 2px;
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .section {
+    padding: var(--space-lg) 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}

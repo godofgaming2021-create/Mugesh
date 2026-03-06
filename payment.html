@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment – Elexsiya 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,25..150,400..500&family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body {
+            background: var(--off-white);
+        }
+
+        .page-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .pay-layout {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .07);
+        }
+
+        /* Left: dark star card (AG aesthetic) */
+        .pay-left {
+            background: var(--dark-card);
+            padding: clamp(32px, 6%, 48px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pay-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, .5) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+            background-size: 40px 40px, 80px 80px;
+            background-position: 0 0, 20px 20px;
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .pay-small-label {
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: rgba(255, 255, 255, .5);
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pay-big-amount {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 500;
+            color: var(--white);
+            letter-spacing: -0.05em;
+            line-height: .9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pay-reg-id {
+            font-family: monospace;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, .6);
+            margin-top: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pay-summary-list {
+            list-style: none;
+            margin-top: auto;
+            padding-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pay-summary-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: .85rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .pay-summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .pay-summary-item span:first-child {
+            color: rgba(255, 255, 255, .55);
+        }
+
+        .pay-summary-item span:last-child {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Right: action panel */
+        .pay-right {
+            padding: clamp(32px, 6%, 48px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: var(--space-md);
+        }
+
+        .pay-right-title {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--black);
+            letter-spacing: -0.03em;
+        }
+
+        .pay-right-sub {
+            color: var(--gray-600);
+            font-size: .88rem;
+            margin-top: -12px;
+        }
+
+        .pay-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: .78rem;
+            color: var(--gray-400);
+        }
+
+        .pay-divider::before,
+        .pay-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .pay-secure-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-600);
+            font-size: .78rem;
+        }
+
+        .no-reg-state {
+            text-align: center;
+            padding: 32px;
+        }
+
+        .no-reg-state h3 {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .pay-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .pay-left {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">E</div>
+                <span class="logo-text">Elexsiya</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="pay-layout" id="payLayout">
+            <div style="padding:48px;text-align:center;grid-column:1/-1;">
+                <div style="color:var(--gray-400);font-size:1.5rem;margin-bottom:12px;">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        (function () {
+            const layout = document.getElementById('payLayout');
+            const regId = sessionStorage.getItem('currentRegId');
+
+            if (!regId) {
+                layout.innerHTML = `<div class="no-reg-state" style="grid-column:1/-1">
+          <h3>No Registration Found</h3>
+          <p style="color:var(--gray-600);margin-bottom:20px;">Please register first.</p>
+          <a href="register.html" class="btn btn-primary">Register Now</a>
+        </div>`;
+                return;
+            }
+
+            const reg = getRegistrations().find(r => r.regId === regId);
+            if (!reg) {
+                layout.innerHTML = `<div class="no-reg-state" style="grid-column:1/-1">
+          <h3>Registration Not Found</h3>
+          <p style="color:var(--gray-600);margin-bottom:20px;">Please register again.</p>
+          <a href="register.html" class="btn btn-primary">Register Again</a>
+        </div>`;
+                return;
+            }
+
+            layout.innerHTML = `
+        <div class="pay-left">
+          <div>
+            <div class="pay-small-label">Amount Due</div>
+            <div class="pay-big-amount">₹${reg.amount}</div>
+            <div class="pay-reg-id">${reg.regId}</div>
+          </div>
+          <ul class="pay-summary-list">
+            <li class="pay-summary-item"><span>Name</span><span>${reg.name}</span></li>
+            <li class="pay-summary-item"><span>College</span><span>${reg.college}</span></li>
+            <li class="pay-summary-item"><span>Email</span><span style="font-size:.8rem;">${reg.email}</span></li>
+            <li class="pay-summary-item"><span>Hostel</span><span>${reg.hostel}</span></li>
+          </ul>
+        </div>
+        <div class="pay-right">
+          <div>
+            <div class="pay-right-title">Complete payment</div>
+            <div class="pay-right-sub">Secure your spot at Elexsiya 26</div>
+          </div>
+          <a href="#" class="btn btn-primary btn-lg">Pay ₹${reg.amount} via PhonePe</a>
+          <div class="pay-divider">or</div>
+          <button class="btn btn-outline-dark btn-lg" id="simulateBtn">✓ Simulate Payment (Demo)</button>
+          <div class="pay-secure-note">🔒 Secure and encrypted payment</div>
+        </div>`;
+
+            document.getElementById('simulateBtn').addEventListener('click', function () {
+                updatePaymentStatus(regId, 'Paid');
+                window.location.href = 'success.html';
+            });
+        })();
+    </script>
+</body>
+
+</html>

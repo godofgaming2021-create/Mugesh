@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – Elexsiya 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,25..150,400..500&family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body {
+            background: var(--off-white);
+        }
+
+        /* AG-style topbar: minimal, white, clean */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .topbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: var(--max-w);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topbar-wordmark {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .topbar-wordmark span {
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-indicator {
+            font-size: .78rem;
+            color: var(--gray-600);
+            padding: 4px 10px;
+            background: var(--gray-100);
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--gray-200);
+        }
+
+        .btn-signout {
+            padding: 7px 16px;
+            background: none;
+            border: 1px solid var(--gray-400);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--black);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-signout:hover {
+            background: var(--gray-100);
+        }
+
+        /* Dashboard layout */
+        .dashboard {
+            padding: 80px 0 var(--space-xl);
+        }
+
+        /* AG-style page title */
+        .dash-title {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+
+        .dash-subtitle {
+            color: var(--gray-600);
+            font-size: .9rem;
+            margin-bottom: var(--space-lg);
+        }
+
+        /* Stats: four tiles mirroring AG's "Latest Blogs" section layout */
+        .stat-tiles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* Each stat tile = AG blog card style */
+        .stat-tile {
+            background: var(--dark-card);
+            border-radius: var(--radius-card);
+            padding: var(--space-md);
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .stat-tile::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, .5) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+            background-size: 40px 40px, 80px 80px;
+            background-position: 0 0, 20px 20px;
+            opacity: .1;
+            pointer-events: none;
+        }
+
+        .stat-tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+        }
+
+        .stat-tile .s-icon {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-tile .s-value {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: var(--white);
+            letter-spacing: -0.05em;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-tile .s-label {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: rgba(255, 255, 255, .5);
+            font-weight: 600;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Toolbar: AG-style clean search */
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 16px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: .88rem;
+            color: var(--black);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .toolbar input:focus {
+            border-color: var(--black);
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, .06);
+        }
+
+        .toolbar input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .toolbar select {
+            padding: 10px 16px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: .88rem;
+            color: var(--black);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-export {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--gray-400);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--black);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-export:hover {
+            background: var(--gray-100);
+        }
+
+        /* Table container: clean white, large corners */
+        .table-container {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        .no-data .no-data-title {
+            font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .no-data p {
+            color: var(--gray-600);
+            font-size: .9rem;
+        }
+
+        @media (max-width: 768px) {
+            .stat-tiles {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .toolbar {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-tiles {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar-brand">
+                <div class="logo-mark" style="width:28px;height:28px;font-size:.8rem;">E</div>
+                <span class="topbar-wordmark">Elexsiya <span>Admin Console</span></span>
+            </div>
+            <div class="topbar-right">
+                <span class="admin-indicator">Administrator</span>
+                <button class="btn-signout" id="logoutBtn">Sign out</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="container-wide">
+
+            <div class="dash-title">Dashboard</div>
+            <p class="dash-subtitle">Registrations and payment overview — Elexsiya 26</p>
+
+            <!-- Stat tiles: AG dark star-field style -->
+            <div class="stat-tiles">
+                <div class="stat-tile">
+                    <div class="s-icon">📋</div>
+                    <div class="s-value" id="totalRegs">0</div>
+                    <div class="s-label">Total</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="s-icon">✅</div>
+                    <div class="s-value" id="totalPaid">0</div>
+                    <div class="s-label">Paid</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="s-icon">⏳</div>
+                    <div class="s-value" id="totalPending">0</div>
+                    <div class="s-label">Pending</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="s-icon">💰</div>
+                    <div class="s-value" id="totalRevenue">₹0</div>
+                    <div class="s-label">Revenue</div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <input type="text" id="searchInput" placeholder="Search registrations…" />
+                <select id="filterStatus">
+                    <option value="all">All Status</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+                <button class="btn-export" id="csvBtn">⬇ Export CSV</button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <div class="table-wrap" id="tableWrap"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'admin.html';
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'admin.html';
+        });
+
+        let all = [];
+
+        function load() {
+            all = getRegistrations();
+            updateStats();
+            render(all);
+        }
+
+        function updateStats() {
+            const paid = all.filter(r => r.paymentStatus === 'Paid');
+            const rev = paid.reduce((s, r) => s + r.amount, 0);
+            document.getElementById('totalRegs').textContent = all.length;
+            document.getElementById('totalPaid').textContent = paid.length;
+            document.getElementById('totalPending').textContent = all.length - paid.length;
+            document.getElementById('totalRevenue').textContent = '₹' + rev.toLocaleString('en-IN');
+        }
+
+        function render(data) {
+            const w = document.getElementById('tableWrap');
+            if (!data.length) {
+                w.innerHTML = `<div class="no-data">
+          <div class="no-data-title">No registrations yet.</div>
+          <p>Registrations will appear here once submitted.</p>
+        </div>`;
+                return;
+            }
+
+            let h = `<table class="data-table"><thead><tr>
+        <th>#</th><th>Reg ID</th><th>Name</th><th>Email</th><th>Phone</th>
+        <th>College</th><th>Food</th><th>Hostel</th><th>Amount</th><th>Status</th>
+      </tr></thead><tbody>`;
+
+            data.forEach((r, i) => {
+                h += `<tr>
+          <td>${i + 1}</td>
+          <td style="font-family:monospace;font-size:.82rem;color:var(--black);font-weight:600;">${r.regId}</td>
+          <td style="font-weight:500;color:var(--black);">${r.name}</td>
+          <td>${r.email}</td>
+          <td>${r.phone}</td>
+          <td>${r.college}</td>
+          <td>${r.food || '—'}</td>
+          <td>${r.hostel || '—'}</td>
+          <td style="font-weight:600;">₹${r.amount}</td>
+          <td><span class="badge ${r.paymentStatus === 'Paid' ? 'badge-paid' : 'badge-pending'}">${r.paymentStatus}</span></td>
+        </tr>`;
+            });
+
+            w.innerHTML = h + `</tbody></table>`;
+        }
+
+        function filterData() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const s = document.getElementById('filterStatus').value;
+            let f = all;
+            if (s !== 'all') f = f.filter(r => r.paymentStatus === s);
+            if (q) f = f.filter(r =>
+                r.name.toLowerCase().includes(q) ||
+                r.email.toLowerCase().includes(q) ||
+                r.college.toLowerCase().includes(q) ||
+                r.regId.toLowerCase().includes(q) ||
+                r.phone.includes(q)
+            );
+            render(f);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterData);
+        document.getElementById('filterStatus').addEventListener('change', filterData);
+
+        document.getElementById('csvBtn').addEventListener('click', function () {
+            if (!all.length) { alert('No data to export.'); return; }
+            let csv = ['Reg ID', 'Name', 'Email', 'Phone', 'College', 'Food', 'Hostel', 'Amount', 'Status', 'Date'].join(',') + '\n';
+            all.forEach(r => {
+                csv += [r.regId, r.name, r.email, r.phone, r.college, r.food || '', r.hostel || '', r.amount, r.paymentStatus, new Date(r.registeredAt).toLocaleString()].map(v => `"${v}"`).join(',') + '\n';
+            });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+            a.download = `Elexsiya26_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+        });
+
+        load();
+    </script>
+</body>
+
+</html>

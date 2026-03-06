@@ -1,0 +1,782 @@
+/* ============================================================
+   LANDING PAGE – Exact Google Antigravity Design
+   Pure white · Massive black title · Four-corner layout
+   Star-field dark cards · Minimal pill buttons
+   Reference: https://antigravity.google/
+   ============================================================ */
+
+/* ================================================================
+   HERO — Exact replica of antigravity.google four-corner layout
+   - Full viewport height
+   - "Elexsiya 26" fills the center like "Antigravity"
+   - Top-left: tagline; Top-right: nav links
+   - Bottom-left: brand; Bottom-right: legal
+   ================================================================ */
+
+/* Floating particle canvas */
+.ag-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ag-particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: particleDrift linear infinite;
+}
+
+/* Hero: full viewport, white, four-corner layout */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background: var(--white);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+    padding: 0;
+}
+
+.hero::before {
+    display: none;
+}
+
+.hero::after {
+    display: none;
+}
+
+/* ---- Four-corner layout container ---- */
+.ag-hero-layout {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    padding: clamp(24px, 4vw, 48px);
+    position: relative;
+    z-index: 1;
+}
+
+/* Top-left: tagline "National Level Technical Symposium" */
+.ag-tagline {
+    grid-column: 1;
+    grid-row: 1;
+    font-family: var(--font-display);
+    font-size: clamp(.85rem, 1.2vw, 1.05rem);
+    font-weight: 400;
+    color: var(--black);
+    letter-spacing: 0;
+    align-self: start;
+    padding-top: 4px;
+}
+
+/* Top-right: two-column nav links (exact AG layout) */
+.ag-nav {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 clamp(32px, 5vw, 80px);
+    align-self: start;
+    list-style: none;
+}
+
+.ag-nav a {
+    font-family: var(--font-display);
+    font-size: clamp(.82rem, 1.1vw, .95rem);
+    font-weight: 400;
+    color: var(--black);
+    display: block;
+    padding: 3px 0;
+    line-height: 2;
+}
+
+.ag-nav a:hover {
+    opacity: .5;
+}
+
+/* Center: massive full-width title */
+.ag-title-wrap {
+    grid-column: 1 / 4;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: clamp(20px, 4vh, 60px) 0;
+}
+
+/* The giant masive word — like "Antigravity" on the original site */
+.hero-title {
+    font-family: 'Google Sans Flex', 'Google Sans', 'Roboto', sans-serif;
+    font-size: clamp(14vw, 18vw, 22vw);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: .88;
+    color: var(--black);
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn .6s ease-out;
+}
+
+/* Subtle google‑color accent on one letter (like the real AG "t" has a missing circle) */
+.hero-title .ag-accent {
+    color: var(--black);
+    position: relative;
+}
+
+/* Sub-tagline below title */
+.hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(.9rem, 1.5vw, 1.2rem);
+    font-weight: 400;
+    color: var(--gray-600);
+    letter-spacing: 0;
+    margin-top: clamp(12px, 2vh, 24px);
+    display: block;
+}
+
+/* Bottom-left: brand logo text */
+.ag-bottom-brand {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ag-google-text {
+    font-family: var(--font-display);
+    font-size: clamp(.85rem, 1.2vw, 1rem);
+    font-weight: 500;
+    color: var(--black);
+}
+
+/* Bottom-right: CTA and legal links */
+.ag-bottom-right {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 40px);
+    justify-content: flex-end;
+}
+
+.ag-legal-links {
+    display: flex;
+    gap: clamp(16px, 2vw, 32px);
+    list-style: none;
+}
+
+.ag-legal-links a {
+    font-size: .82rem;
+    color: var(--gray-600);
+    font-weight: 400;
+}
+
+.ag-legal-links a:hover {
+    color: var(--black);
+    opacity: 1;
+}
+
+/* ================================================================
+   STATS STRIP — minimal, clean, AG style
+   ================================================================ */
+.stats-strip {
+    padding: clamp(32px, 6vw, 64px) 0;
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.stats-strip .container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
+}
+
+.strip-stat {
+    text-align: left;
+    padding: var(--space-md);
+    transition: var(--transition);
+}
+
+.strip-stat-value {
+    font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--black);
+    display: block;
+}
+
+.strip-stat-label {
+    color: var(--gray-600);
+    font-size: .82rem;
+    margin-top: 8px;
+    font-weight: 400;
+    letter-spacing: 0;
+    display: block;
+}
+
+/* ================================================================
+   ABOUT — AG editorial layout
+   ================================================================ */
+.about-intro {
+    max-width: 860px;
+    margin: 0 0 var(--space-xl);
+}
+
+.about-intro .lead {
+    font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--black);
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.about-intro .lead span {
+    color: var(--gray-600);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    /* AG uses 1px borders between tiles */
+    background: var(--gray-200);
+    /* creates grid lines */
+    border: 1px solid var(--gray-200);
+}
+
+/* AG-style flat tiles: white bg, no shadow, just clean */
+.about-tile {
+    padding: clamp(24px, 4vw, 48px);
+    background: var(--white);
+    transition: var(--transition);
+    position: relative;
+}
+
+.about-tile:hover {
+    background: var(--off-white);
+}
+
+.about-tile .tile-icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+    display: block;
+}
+
+.about-tile h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--black);
+    letter-spacing: -0.02em;
+}
+
+.about-tile p {
+    color: var(--gray-600);
+    font-size: .9rem;
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+/* ================================================================
+   EVENTS — Dark star-field cards (exact AG blog card style)
+   ================================================================ */
+.event-category {
+    margin-bottom: clamp(32px, 6vw, 64px);
+}
+
+.category-label {
+    font-family: var(--font-display);
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--gray-600);
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-label::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--gray-400);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+}
+
+/* AG dark star-field card — exactly like blog cards on antigravity.google */
+.event-tile {
+    background: var(--dark-card);
+    border-radius: var(--radius-card);
+    padding: clamp(24px, 3vw, 36px);
+    display: flex;
+    flex-direction: column;
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1), box-shadow .3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 240px;
+    cursor: pointer;
+    border: none;
+}
+
+/* Star-field dot pattern — CSS-generated, exact AG style */
+.event-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .6) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, .4) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+    background-size: 40px 40px, 80px 80px, 120px 120px;
+    background-position: 0 0, 20px 20px, 10px 10px;
+    opacity: .15;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+/* Radial glow from bottom-right corner (AG aesthetic) */
+.event-tile::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+}
+
+/* Each card gets a different Google color glow */
+.event-tile:nth-child(1)::after {
+    background: radial-gradient(circle, rgba(66, 133, 244, .3), transparent 70%);
+}
+
+.event-tile:nth-child(2)::after {
+    background: radial-gradient(circle, rgba(234, 67, 53, .3), transparent 70%);
+}
+
+.event-tile:nth-child(3)::after {
+    background: radial-gradient(circle, rgba(52, 168, 83, .3), transparent 70%);
+}
+
+.event-tile:nth-child(4)::after {
+    background: radial-gradient(circle, rgba(251, 188, 4, .3), transparent 70%);
+}
+
+.event-tile:nth-child(5)::after {
+    background: radial-gradient(circle, rgba(66, 133, 244, .3), transparent 70%);
+}
+
+.event-tile:nth-child(6)::after {
+    background: radial-gradient(circle, rgba(234, 67, 53, .3), transparent 70%);
+}
+
+.event-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+.event-tile:hover::after {
+    opacity: 1;
+}
+
+.event-tile .tile-emoji {
+    font-size: 1.8rem;
+    margin-bottom: auto;
+    display: block;
+    z-index: 1;
+    position: relative;
+}
+
+.event-tile h4 {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    color: var(--white);
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    z-index: 1;
+    position: relative;
+}
+
+.event-tile p {
+    color: rgba(255, 255, 255, .6);
+    font-size: .85rem;
+    line-height: 1.6;
+    flex: 1;
+    z-index: 1;
+    position: relative;
+}
+
+/* AG-style tag chip on cards */
+.event-tile .tile-tag {
+    margin-top: var(--space-sm);
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid;
+    width: fit-content;
+    z-index: 1;
+    position: relative;
+}
+
+.event-tile .tile-tag.team {
+    color: rgba(66, 133, 244, .9);
+    border-color: rgba(66, 133, 244, .4);
+    background: rgba(66, 133, 244, .1);
+}
+
+.event-tile .tile-tag.solo {
+    color: rgba(52, 168, 83, .9);
+    border-color: rgba(52, 168, 83, .4);
+    background: rgba(52, 168, 83, .1);
+}
+
+/* Featured full-width tile */
+.event-tile.feature {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-lg);
+    min-height: 180px;
+}
+
+.event-tile.feature .tile-emoji {
+    margin-bottom: 0;
+    font-size: 2.5rem;
+}
+
+/* ================================================================
+   PRIZES — Large typographic number, AG editorial style
+   ================================================================ */
+.prizes-headline {
+    margin-bottom: var(--space-xl);
+}
+
+.prizes-headline .big-number {
+    font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 500;
+    line-height: .9;
+    letter-spacing: -0.06em;
+    color: var(--black);
+    display: block;
+}
+
+.prizes-headline p {
+    color: var(--gray-600);
+    font-size: 1rem;
+    margin-top: var(--space-sm);
+    font-weight: 400;
+}
+
+.prizes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+/* Prize cards: dark star-field (same as event cards) */
+.prize-tile {
+    text-align: center;
+    background: var(--dark-card);
+    border-radius: var(--radius-card);
+    padding: clamp(24px, 4vw, 48px) var(--space-md);
+    transition: transform .3s ease, box-shadow .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.prize-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .5) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+    background-size: 40px 40px, 80px 80px;
+    background-position: 0 0, 20px 20px;
+    opacity: .12;
+    pointer-events: none;
+}
+
+.prize-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+.prize-tile.prize-gold::before {
+    background-image:
+        radial-gradient(circle, rgba(251, 188, 4, .8) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, .3) 1px, transparent 1px);
+    background-size: 40px 40px, 80px 80px;
+    opacity: .2;
+}
+
+.prize-tile .medal {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.prize-tile .place {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: rgba(255, 255, 255, .5);
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+    position: relative;
+    z-index: 1;
+}
+
+.prize-tile .amount {
+    font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    position: relative;
+    z-index: 1;
+}
+
+.prize-tile.prize-gold .amount {
+    color: #FBBC04;
+}
+
+.prize-tile .includes {
+    color: rgba(255, 255, 255, .45);
+    font-size: .82rem;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.extras-bar {
+    background: var(--off-white);
+    border-radius: var(--radius-xl);
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid var(--gray-200);
+}
+
+.extras-bar .extras-list {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.extras-bar .extra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-600);
+    font-size: .88rem;
+    font-weight: 400;
+}
+
+/* ================================================================
+   CONTACT — minimalist white tiles
+   ================================================================ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--gray-200);
+    border: 1px solid var(--gray-200);
+}
+
+.contact-tile {
+    background: var(--white);
+    padding: clamp(24px, 4vw, 48px);
+    text-align: left;
+    transition: var(--transition);
+}
+
+.contact-tile:hover {
+    background: var(--off-white);
+}
+
+.contact-tile .tile-emoji {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+    display: block;
+}
+
+.contact-tile h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--black);
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.contact-tile p {
+    color: var(--gray-600);
+    font-size: .88rem;
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+/* ================================================================
+   SECTION HEADER ROW — AG pattern: title left, button right
+   ================================================================ */
+.section-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+    gap: var(--space-md);
+}
+
+/* AG-style "View blog" button */
+.btn-view-more {
+    padding: 9px 22px;
+    background: transparent;
+    border: 1px solid var(--gray-400);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--black);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-view-more:hover {
+    background: var(--gray-100);
+    opacity: 1;
+}
+
+/* ================================================================
+   LUXURY GOLD TEXT — kept for compat (maps to plain black)
+   ================================================================ */
+.text-luxury-gold {
+    color: var(--black);
+    font-weight: 600;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 1024px) {
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        font-size: clamp(12vw, 16vw, 20vw);
+    }
+}
+
+@media (max-width: 768px) {
+    .ag-hero-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        padding: 20px;
+    }
+
+    .ag-nav {
+        grid-column: 1;
+        grid-row: 2;
+        grid-template-columns: auto auto;
+        gap: 0 24px;
+        margin-top: 16px;
+        margin-bottom: 8px;
+    }
+
+    .ag-tagline {
+        font-size: .85rem;
+    }
+
+    .hero-title {
+        font-size: clamp(18vw, 22vw, 28vw);
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .ag-title-wrap {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .ag-bottom-brand {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    .ag-bottom-right {
+        grid-column: 1;
+        grid-row: 5;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+
+    .stats-strip .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prizes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-tile.feature {
+        grid-column: auto;
+        flex-direction: column;
+    }
+
+    .extras-bar .extras-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+
+    .section-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
